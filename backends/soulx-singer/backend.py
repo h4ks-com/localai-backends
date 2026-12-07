@@ -4,7 +4,8 @@ We answer AudioTransform. `params[score]` is JSON {"notes": [{start, length, pit
 with times in seconds and MIDI pitches. `params[voice]` names a voice: en and zh from SoulX-Singer's examples, or one
 the gallery installs (female, female-breathy). With `params[voice]=clip` we sing in the bundled voice of the language
 and convert the vocal into the timbre of the uploaded audio. LocalAI always requires an uploaded audio, so a bundled
-voice ignores it. `params[sample_rate]` resamples the output (24000 Hz by default).
+voice ignores it. With a reference and no score we convert the uploaded vocal into the reference's timbre, and
+`params[seed]` picks the take. `params[sample_rate]` resamples the output (24000 Hz by default).
 """
 
 import gc
@@ -21,6 +22,7 @@ import backend_pb2
 import backend_pb2_grpc
 import grpc
 import librosa
+import numpy as np
 import soundfile
 import torch
 from grpc_server import run
@@ -54,6 +56,13 @@ def parse_score(text: str) -> tuple[list[ScoreNote], str, bool]:
     return notes, score.get("language", "en"), bool(score.get("snap", True))
 
 
+def write(path: str, audio: np.ndarray, params: dict[str, str]) -> None:
+    rate = int(params.get("sample_rate", SAMPLE_RATE))
+    if rate != SAMPLE_RATE:
+        audio = librosa.resample(audio, orig_sr=SAMPLE_RATE, target_sr=rate)
+    soundfile.write(path, audio, rate)
+
+
 class BackendServicer(backend_pb2_grpc.BackendServicer):
     def __init__(self) -> None:
         self.singer: Singer | None = None
@@ -79,8 +88,12 @@ class BackendServicer(backend_pb2_grpc.BackendServicer):
         if self.singer is None:
             context.abort(grpc.StatusCode.FAILED_PRECONDITION, "SoulX-Singer is not loaded")
         params = dict(request.params)
+        if "score" not in params and request.reference_path:
+            return self.convert(request, params)
         if "score" not in params:
-            context.abort(grpc.StatusCode.INVALID_ARGUMENT, "send the notes as params[score]")
+            context.abort(
+                grpc.StatusCode.INVALID_ARGUMENT, "send the notes as params[score], or a vocal and a reference"
+            )
         try:
             notes, language, snap = parse_score(params["score"])
         except (json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
@@ -96,11 +109,14 @@ class BackendServicer(backend_pb2_grpc.BackendServicer):
             sung = self.singer.convert(sung, request.audio_path)
             if snap:
                 sung = normalize_peak(fit_to_score(sung, len(sung) / SAMPLE_RATE, notes, True))
-        rate = int(params.get("sample_rate", SAMPLE_RATE))
-        if rate != SAMPLE_RATE:
-            sung = librosa.resample(sung, orig_sr=SAMPLE_RATE, target_sr=rate)
-        soundfile.write(request.dst, sung, rate)
+        write(request.dst, sung, params)
         return backend_pb2.AudioTransformResult(dst=request.dst, reference_provided=voice == CLIP)
+
+    def convert(self, request, params: dict[str, str]):
+        torch.manual_seed(int(params.get("seed", 0)))
+        vocal, _ = librosa.load(request.audio_path, sr=SAMPLE_RATE)
+        write(request.dst, normalize_peak(self.singer.convert(vocal, request.reference_path)), params)
+        return backend_pb2.AudioTransformResult(dst=request.dst, reference_provided=True)
 
     def Free(self, request, context):
         self.singer = None
