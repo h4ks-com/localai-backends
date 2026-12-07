@@ -58,6 +58,7 @@ replace-imports-with-any = [
     "onnxruntime",
     "onnxruntime.**",
     "parselmouth",
+    "pyloudnorm",
     "phonemizer",
     "phonemizer.**",
     "espeakng_loader",

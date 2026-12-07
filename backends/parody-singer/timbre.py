@@ -3,15 +3,13 @@
 A voice converter blurs consonants, so we take the timbre from a few conversions, the consonants from the vocal we
 converted, and let the voicebank's vocoder rebuild the result on the vocal's exact pitch."""
 
-import io
 import itertools
 from collections.abc import Callable
 
 import librosa
 import numpy as np
 import parselmouth
-import requests
-import soundfile
+from localai import LocalAI
 from scipy.ndimage import gaussian_filter1d, maximum_filter1d
 from score import FRAME_SAMPLES, FRAMES_PER_SECOND, SAMPLE_RATE, Note
 from voicebank import HOP, Phone
@@ -20,7 +18,6 @@ FFT = 2048
 MEL = librosa.filters.mel(sr=SAMPLE_RATE, n_fft=FFT, n_mels=128, fmin=40, fmax=16000)
 CONVERSIONS = 2
 CONVERTER_SETTINGS = {"f0_condition": "true", "auto_f0_adjust": "false", "num_inference_steps": "40"}
-CONVERTER_TIMEOUT_SECONDS = 300
 REFERENCE_SECONDS = 24
 REFERENCE_SILENCE_DB = 34
 SHORTEST_PIECE_SECONDS = 2.0
@@ -67,12 +64,6 @@ def pieces(vocal: np.ndarray, lines: list[list[Note]]) -> list[tuple[int, int]]:
     return list(zip(cuts, [*cuts[1:], len(vocal)], strict=True))
 
 
-def wav(audio: np.ndarray) -> bytes:
-    buffer = io.BytesIO()
-    soundfile.write(buffer, audio, SAMPLE_RATE, format="WAV")
-    return buffer.getvalue()
-
-
 def voice_sample(audio: np.ndarray) -> np.ndarray:
     parts = [audio[a:b] for a, b in librosa.effects.split(audio, top_db=REFERENCE_SILENCE_DB)]
     return np.concatenate(parts)[: REFERENCE_SECONDS * SAMPLE_RATE]
@@ -100,20 +91,13 @@ def line_up(audio: np.ndarray, like: np.ndarray) -> np.ndarray:
 class Converter:
     """A LocalAI model that converts voices on /audio/transform."""
 
-    def __init__(self, url: str, model: str) -> None:
-        self.url, self.model = url, model
+    def __init__(self, localai: LocalAI, model: str) -> None:
+        self.localai, self.model = localai, model
 
     def convert(self, vocal: np.ndarray, reference: np.ndarray, seed: int) -> np.ndarray:
         settings = {**CONVERTER_SETTINGS, "seed": str(seed)}
-        answer = requests.post(
-            f"{self.url}/audio/transform",
-            data={"model": self.model, **{f"params[{key}]": value for key, value in settings.items()}},
-            files={"audio": ("vocal.wav", wav(vocal)), "reference": ("reference.wav", wav(reference))},
-            timeout=CONVERTER_TIMEOUT_SECONDS,
-        )
-        answer.raise_for_status()
-        audio, _ = librosa.load(io.BytesIO(answer.content), sr=SAMPLE_RATE)
-        return line_up(audio, vocal)
+        audio = self.localai.transform(self.model, settings, audio=vocal, reference=reference)
+        return line_up(librosa.to_mono(audio), vocal)
 
     def take(self, vocal: np.ndarray, cuts: list[tuple[int, int]], reference: np.ndarray, seed: int) -> np.ndarray:
         return np.concatenate([self.convert(vocal[a:b], reference, seed) for a, b in cuts])
