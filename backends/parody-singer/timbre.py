@@ -152,7 +152,7 @@ def fuse(vocal: np.ndarray, takes: list[np.ndarray], phones: list[Phone], vocode
     share = consonants(phones, count)
     nearly_loud = loud | (gaussian_filter1d(loud.astype(float), 2) > 0.02)  # noqa: PLR2004
     sound = np.where(nearly_loud[:, None], timbre * (1 - share) + articulated * share, own)
-    return vocode(sound[None], vocal_hz(vocal, count)[None])[: len(vocal)]
+    return librosa.util.fix_length(vocode(sound[None], vocal_hz(vocal, count)[None]), size=len(vocal))
 
 
 def give_timbre(
