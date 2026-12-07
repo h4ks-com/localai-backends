@@ -10,8 +10,13 @@ import onnxruntime
 SAMPLE_RATE = 44100
 FRAMES_PER_SECOND = 100
 FRAME_SAMPLES = SAMPLE_RATE // FRAMES_PER_SECOND
+# By default every model keeps several times the GPU memory it uses.
+PROVIDERS = {
+    "CUDAExecutionProvider": {"arena_extend_strategy": "kSameAsRequested", "cudnn_conv_use_max_workspace": "0"},
+    "CPUExecutionProvider": {},
+}
 GAME_STEPS = 8
-GAME_RUNS = 7
+GAME_RUNS = 15
 GAME_THRESHOLD = 0.2
 GAME_RADIUS = 2
 LOUD_DB = 26
@@ -45,7 +50,7 @@ class Note:
 
 def session(path: str) -> onnxruntime.InferenceSession:
     available = onnxruntime.get_available_providers()
-    providers = [name for name in ("CUDAExecutionProvider", "CPUExecutionProvider") if name in available]
+    providers = [(name, options) for name, options in PROVIDERS.items() if name in available]
     return onnxruntime.InferenceSession(path, providers=providers)
 
 

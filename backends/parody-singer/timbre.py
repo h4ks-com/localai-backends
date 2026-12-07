@@ -18,7 +18,7 @@ from voicebank import HOP, Phone
 
 FFT = 2048
 MEL = librosa.filters.mel(sr=SAMPLE_RATE, n_fft=FFT, n_mels=128, fmin=40, fmax=16000)
-CONVERSIONS = 3
+CONVERSIONS = 2
 CONVERTER_SETTINGS = {"f0_condition": "true", "auto_f0_adjust": "false", "num_inference_steps": "40"}
 CONVERTER_TIMEOUT_SECONDS = 300
 REFERENCE_SECONDS = 24

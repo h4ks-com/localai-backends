@@ -35,8 +35,8 @@
   - singing-voice-synthesis
   - cuda
 - name: parody-singer
-  version: "1"
-  uri: ghcr.io/h4ks-com/localai-backends:parody-singer-cuda12-1
+  version: "2"
+  uri: ghcr.io/h4ks-com/localai-backends:parody-singer-cuda12-2
   description: Sings new Portuguese lyrics on the melody of an existing vocal, on /audio/transform, in a DiffSinger voice or the timbre of a reference. Transcribing a vocal returns its notes and the syllables each line needs.
   urls:
   - https://github.com/openvpi/GAME
