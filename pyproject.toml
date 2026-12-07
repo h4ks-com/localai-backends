@@ -21,6 +21,10 @@ line-length = 120
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "C90", "PIE", "RET", "RUF", "PL"]
 
+[tool.ruff.lint.per-file-ignores]
+# Phonetic letters look like Latin ones.
+"backends/parody-singer/lyrics.py" = ["RUF001"]
+
 [tool.ruff.lint.mccabe]
 max-complexity = 10
 
@@ -51,6 +55,15 @@ replace-imports-with-any = [
     "soulxsinger.**",
     "preprocess.**",
     "singer",
+    "onnxruntime",
+    "onnxruntime.**",
+    "parselmouth",
+    "phonemizer",
+    "phonemizer.**",
+    "espeakng_loader",
+    "requests",
+    "scipy.**",
+    "yaml",
 ]
 
 [tool.vulture]
