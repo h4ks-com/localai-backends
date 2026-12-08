@@ -501,3 +501,17 @@
   - filename: soulx-singer/voices/female-breathy.json
     uri: https://raw.githubusercontent.com/h4ks-com/localai-backends/58aec791a92c3d55e54f9be8d7bc424e258b71fc/models/files/soulx-singer/voices/female-breathy.json
     sha256: 82d78b3682f97223145f68dc55a093c3aac20f0b217758f51ef9f4e5c31ba75f
+- name: clip-faker
+  description: "Puts something absurd into a clip of real footage, behind the people in it. Chat completions and POST /video take JSON, described in backends/clip-faker/backend.py. It runs qwen-image-2.1, LTX-2.5, RF-DETR, Whisper and Stable Audio through LocalAI, named in its options."
+  config_file:
+    name: clip-faker
+    backend: clip-faker
+    known_usecases:
+      - chat
+      - video
+    parameters:
+      model: clip-faker
+    template:
+      use_tokenizer_template: true
+    concurrency_groups:
+      - clip-faker

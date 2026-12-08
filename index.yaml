@@ -43,3 +43,9 @@
   tags:
   - singing-voice-synthesis
   - cuda
+- name: clip-faker
+  version: "1"
+  uri: ghcr.io/h4ks-com/localai-backends:clip-faker-cuda12-1
+  description: Puts something absurd into a clip of real footage with other LocalAI models, behind the people in it, who stay real. Chat completions look at a clip and draw the joke, and /video makes it.
+  tags:
+  - video-generation

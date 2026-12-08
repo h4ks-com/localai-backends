@@ -64,6 +64,7 @@ replace-imports-with-any = [
     "espeakng_loader",
     "requests",
     "scipy.**",
+    "cv2",
     "yaml",
 ]
 
