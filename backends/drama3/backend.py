@@ -18,6 +18,7 @@ import signal
 import socket
 import subprocess
 import sys
+import sysconfig
 import time
 import urllib.error
 import urllib.request
@@ -108,10 +109,7 @@ class Server:
         command = [
             "setpriv",
             "--pdeathsig=TERM",
-            # The venv's console scripts point at the image build's path, so we start the CLI through this Python.
-            sys.executable,
-            "-c",
-            "from sglang_omni.cli import app; app()",
+            os.path.join(os.path.dirname(sys.executable), "sgl-omni"),
             "serve",
             f"--model-path={model_dir}",
             f"--port={self.url.rsplit(':', 1)[1]}",
@@ -124,6 +122,11 @@ class Server:
             "HF_HUB_DISABLE_TELEMETRY": "1",
             "DO_NOT_TRACK": "1",
             "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+            # SGLang compiles its int4 kernels on first start with the CUDA 13 toolkit that torch's wheels bring.
+            "CUDA_HOME": os.path.join(sysconfig.get_paths()["purelib"], "nvidia", "cu13"),
+            # The model folder keeps the compiled kernels across backend upgrades.
+            "SGLANG_JIT_CACHE_DIR": os.path.join(model_dir, "cache", "sglang"),
+            "TRITON_CACHE_DIR": os.path.join(model_dir, "cache", "triton"),
         }
         self.process = subprocess.Popen(command, env=environment, start_new_session=True)
         atexit.register(self.stop)
