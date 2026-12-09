@@ -515,3 +515,70 @@
       use_tokenizer_template: true
     concurrency_groups:
       - clip-faker
+- name: drama-3
+  description: "Fish Audio Drama 3 (int4) text to speech on /v1/audio/speech, 4x faster than real time on a 24 GB card, which it fills. Text of any length; [laughs], [whispering] and similar cues steer the delivery. voice clones reference voices from drama-3-int4/voices (<name>.wav plus its transcript in <name>.txt), separated by commas, and the Nth voice speaks the lines starting with <|speaker:N|>. Research and non-commercial use only, under Fish Audio's licence."
+  config_file:
+    name: drama-3
+    backend: drama3
+    known_usecases:
+      - tts
+    parameters:
+      model: drama-3-int4
+  files:
+  - filename: drama-3-int4/chat_template.jinja
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/chat_template.jinja
+    sha256: a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715
+  - filename: drama-3-int4/codec.pth
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/codec.pth
+    sha256: 74fc41c5a7151c6f350af8bd7e5d6e3accfcc7f3dfbfac23afd35af07052bb2f
+  - filename: drama-3-int4/config.json
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/config.json
+    sha256: 496b5d5a033c6497f2db68a6cdfcbe07c37fbe3c43e9c703b3d4f03e7073f5fd
+  - filename: drama-3-int4/model-00001-of-00012.safetensors
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model-00001-of-00012.safetensors
+    sha256: 1d17414dc1abf63ff063a590b2447d24f6ea7f18d5dd14d00576232231bd1eee
+  - filename: drama-3-int4/model-00002-of-00012.safetensors
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model-00002-of-00012.safetensors
+    sha256: 77d83c82a83bc02b4893ab22257415806aa8400d2ba31416d26e27d9052b88bc
+  - filename: drama-3-int4/model-00003-of-00012.safetensors
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model-00003-of-00012.safetensors
+    sha256: 607da15109e98ab1b1de60fc3bb9db3246ce71cd974310f66e5b259c7190d53e
+  - filename: drama-3-int4/model-00004-of-00012.safetensors
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model-00004-of-00012.safetensors
+    sha256: 476ebbc278d262ba9c9f43dbed0a7194fdd783c3046f418eebafa475fe910a9f
+  - filename: drama-3-int4/model-00005-of-00012.safetensors
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model-00005-of-00012.safetensors
+    sha256: 204b11abc1e223c05b9b025941b4d9b9e9b71c1d410656d3292d9e1cb909ac53
+  - filename: drama-3-int4/model-00006-of-00012.safetensors
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model-00006-of-00012.safetensors
+    sha256: 2aa11e163646420fd3cbbe4d28fe258ce64868299c3f4cc08109eda78f69ca40
+  - filename: drama-3-int4/model-00007-of-00012.safetensors
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model-00007-of-00012.safetensors
+    sha256: 135e10983dee048cb5fd9b1aa54731bb26e7de71a5fb3788a3aa770dfd2b8ab0
+  - filename: drama-3-int4/model-00008-of-00012.safetensors
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model-00008-of-00012.safetensors
+    sha256: 72ae08e3f7e6bd2f352c882b17e386b74ec898eb0d5f61bb2707b6b6d6c656b1
+  - filename: drama-3-int4/model-00009-of-00012.safetensors
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model-00009-of-00012.safetensors
+    sha256: fe327f32b05c4783e63ba63e09e63d4e25c092983533763082e3cdfb5bbfd03c
+  - filename: drama-3-int4/model-00010-of-00012.safetensors
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model-00010-of-00012.safetensors
+    sha256: 82fc8904de8bdb7d1e30e30a8293075f8a123e9db1cffe5e3a866be286d66121
+  - filename: drama-3-int4/model-00011-of-00012.safetensors
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model-00011-of-00012.safetensors
+    sha256: 8c627d0980146857c8742ed6841041a9350774d7974796231a8f063bd7d11206
+  - filename: drama-3-int4/model-00012-of-00012.safetensors
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model-00012-of-00012.safetensors
+    sha256: 2b72dc82f247f36881859ce05d36c8f6b02dfe9fd5fa3237c579b958c07b28a7
+  - filename: drama-3-int4/model.safetensors.index.json
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/model.safetensors.index.json
+    sha256: b4efab813630b87ad65f91d6b3b7efb258d92dcc2dee901e7a42697c10b55011
+  - filename: drama-3-int4/special_tokens_map.json
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/special_tokens_map.json
+    sha256: 08aed9e321dc05275ac68cf883bfa96006b3fc09ff5cccadf262b6bce0873adb
+  - filename: drama-3-int4/tokenizer.json
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/tokenizer.json
+    sha256: 0e9b9db76b2f0389b04b6ef057a2ac3b89100b7e96f2dd7034d19580a09654d6
+  - filename: drama-3-int4/tokenizer_config.json
+    uri: https://huggingface.co/fishaudio/drama-3-int4/resolve/a6f588691a13b6607cb09f9800556487ab7aa0fe/tokenizer_config.json
+    sha256: 00e800279d8436c324b924e97872c7eacd2b19406aa0fe71eeb557b4cd53aa3e

@@ -49,3 +49,13 @@
   description: Puts something absurd into a clip of real footage with other LocalAI models, behind the people in it, who stay real. Chat completions look at a clip and draw the joke, and /video makes it.
   tags:
   - video-generation
+- name: drama3
+  version: "1"
+  uri: ghcr.io/h4ks-com/localai-backends:drama3-cuda12-1
+  description: Fish Audio Drama 3 text to speech on SGLang-Omni, with cloned voices, up to 16 speakers in one script, and text of any length.
+  urls:
+  - https://huggingface.co/fishaudio/drama-3
+  - https://github.com/sgl-project/sglang-omni
+  tags:
+  - text-to-speech
+  - cuda

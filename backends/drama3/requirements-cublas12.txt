@@ -1,0 +1,1 @@
+sglang-omni[fishaudio] @ https://github.com/sgl-project/sglang-omni/archive/a6ff6c4dfb4687fc535eb80236eb2494368d20bd.tar.gz
