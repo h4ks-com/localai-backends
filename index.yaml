@@ -50,8 +50,8 @@
   tags:
   - video-generation
 - name: drama3
-  version: "1"
-  uri: ghcr.io/h4ks-com/localai-backends:drama3-cuda12-1
+  version: "2"
+  uri: ghcr.io/h4ks-com/localai-backends:drama3-cuda12-2
   description: Fish Audio Drama 3 text to speech on SGLang-Omni, with cloned voices, up to 16 speakers in one script, and text of any length.
   urls:
   - https://huggingface.co/fishaudio/drama-3

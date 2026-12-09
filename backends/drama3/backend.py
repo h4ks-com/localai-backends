@@ -108,7 +108,10 @@ class Server:
         command = [
             "setpriv",
             "--pdeathsig=TERM",
-            os.path.join(os.path.dirname(sys.executable), "sgl-omni"),
+            # The venv's console scripts point at the image build's path, so we start the CLI through this Python.
+            sys.executable,
+            "-c",
+            "from sglang_omni.cli import app; app()",
             "serve",
             f"--model-path={model_dir}",
             f"--port={self.url.rsplit(':', 1)[1]}",
