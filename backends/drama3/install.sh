@@ -12,6 +12,8 @@ fi
 PYTHON_VERSION="3.12"
 PYTHON_PATCH="12"
 PY_STANDALONE_TAG="20260203"
+# descript-audiotools pins protobuf<3.20, which SGLang-Omni overrides in its own project file; a URL install does not read it.
+EXTRA_PIP_INSTALL_FLAGS="--override $backend_dir/overrides.txt"
 
 installRequirements
 
